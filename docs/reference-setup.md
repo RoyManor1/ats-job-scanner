@@ -12,9 +12,7 @@ cd ats-job-scanner
 node src/test_harness.js
 ```
 
-The harness reads `workflow/job-scanner.workflow.json`, executes selected workflow code paths against fixtures and mocked model responses, and finishes with `ALL CODE NODES PASS` on success. It also overwrites `docs/sample-digest.html` with its fixture output.
-
-That HTML is an older test artifact: it contains stub responses reused across different job titles. Its scores and explanations are not real recommendations. The [illustrative card](digest-preview.svg) is a separate, fictional presentation example.
+The harness reads `workflow/job-scanner.workflow.json`, executes selected workflow code paths against fixtures and mocked model responses, and finishes with `ALL CODE NODES PASS` on success. It writes its output to `docs/fixture-digest.html`, which is not committed: the test reuses the same stub text across roles, so it only shows that the code runs.
 
 ## Explore or configure the workflow
 
