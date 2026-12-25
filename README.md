@@ -1,68 +1,48 @@
 # Job Scanner
 
-I built a job scanner for my own search for entry-level roles in Israeli tech, with a focus on sales at cybersecurity companies.
+Every morning at 07:00 this reads the careers pages of more than 400 tech companies in Israel, checks each new role against what I'm looking for, and emails me only the ones worth opening. If nothing is, there is no email.
 
-It checks employer careers sources, reads the job descriptions and sends me a shortlist with the fit, the gaps and the original link. The daily run starts at 07:00 Israel time.
+I built it for my own search: GTM engineering, SDR/BDR and sales or marketing operations roles, mostly at cyber and AI companies.
 
 It handles the refreshing. I still have to pass the interview.
 
-**Live as of 1 November 2026:** 427 active sources. The latest release is deployed and has completed a real run through email delivery. The code in this repo is the **September reference implementation**; the live system described here has since evolved. [Current status and evidence](docs/current-status.md).
+<img src="docs/digest.png" alt="Example email with three fictional roles: a GTM Engineer marked Stretch, a Sales Development Representative marked Good fit, and one role that needs a decision" width="560">
 
-## What it does
-
-- **Reads employers directly.** Careers pages and hiring systems, including 135 sources classified as cybersecurity.
-- **Checks requirements first.** “Junior” does not cancel out five years of experience further down the page. Eligibility filters run before model assessment.
-- **Ranks for my search.** Cybersecurity, AI and selected growth companies for SDR/BDR. Operations and analytical roles stay in view too.
-- **Tracks history.** Application and delivery records help distinguish new opportunities from roles already seen or in progress.
-- **Explains the shortlist.** Each card includes the fit, the gaps and a link. Nothing worth showing means no digest.
-
-## One real run
-
-The release verification on **1 November 2026** produced:
-
-| Sources read completely | Roles assessed by Claude | Detailed job cards sent | Model cost |
-|---|---|---|---|
-| 423 | 20 | 6 | $0.24 |
-
-Of 78 selected postings, 58 were filtered out before a model call. The email also contained one brief role listing and two roles already in my application pipeline.
-
-Four sources failed or returned incomplete data, so the run was marked partial. This is one run's result. It measures delivery and cost, not recommendation accuracy. Service subscriptions are separate.
+*The real email layout, with fictional companies and roles.*
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A[Daily schedule] --> B[Collect employer postings]
-    B --> C[Retrieve full descriptions]
-    C --> D[Check duplicates, applications and eligibility]
-    D --> E[Assess remaining roles with Claude]
-    E --> F[Rank and build the shortlist]
-    F --> G{Worth sending?}
-    G -- Yes --> H[Send email and record delivery]
-    G -- No --> I[Record run without a digest]
-    H --> J[Save run health and costs]
-    I --> J
-```
+1. **Collect.** Read open roles straight from the employers' hiring systems (Greenhouse, Lever, Ashby, Comeet and others), not from job boards.
+2. **Rule out.** Plain code drops the obvious misses first: too many years required, wrong function, wrong location. This costs nothing.
+3. **Assess.** Claude reads what is left and returns the fit, the gaps and the exact line about experience.
+4. **Send.** Roles I already applied to or already saw stay out. The rest arrive as one short email.
 
-**Stack:** n8n, JavaScript, Google Sheets, Claude API and Gmail. Python generates the public reference workflow, which covers Greenhouse, Lever, Ashby, Comeet and Workday.
+Built with n8n, JavaScript, Google Sheets, the Claude API and Gmail.
 
-Collection, description retrieval and assessment run separately. Unready sources stay out of the digest. Failed fetches do not mark jobs closed. Model spending is capped at $2 per run.
+## Is it any use?
+
+From 2 November to 24 December 2026 it ran on 52 of 53 mornings. It looked closely at about 600 roles, ruled out most of them without using the model, and sent 25 emails with 40 roles between them. The model cost for all of it was $2.50.
 
 ## What I learned
 
-Check what never reaches the email. A shortlist can look right even when a useful role was filtered out before scoring. The review now tests exclusions, uncertain company classifications and saved assessments as well as the email itself.
+**Check what never reaches the inbox.** The emails looked fine for weeks. Then I found a GTM Engineer role on my own, and saw that the scanner had hidden it because it asked for "2+ years". The limit was right and the way it was applied was wrong. Reviewing what gets filtered out taught me more than reviewing what gets sent.
 
-Coverage is still incomplete. Five sources remain held, and some companies need classification. The scanner helps me find roles. I decide whether to apply.
+**A job that disappears is not always closed.** Feeds break, move and return half a list. The scanner separates "removed" from "could not read", and tells me only when something new breaks.
+
+## What it doesn't do
+
+It doesn't cover every company, and some careers sites block automated reading, so those are paused rather than worked around. It doesn't apply for me. A fit score is a way to sort the list, not a prediction.
 
 ## My part
 
-I define the search criteria and product behavior. I review recommendations and make scope and release decisions. Claude implements the code. Codex reviews it and checks live results. AI assistance is part of the implementation, testing and documentation.
+I decide what it looks for, review what it recommends and what it hides, and decide what changes. Claude writes the code, and Codex reviewed the main releases.
 
-## Explore the project
+## In this repo
 
-- [Current status](docs/current-status.md): deployment, verification and remaining gaps.
-- [Reference setup](docs/reference-setup.md): run the public code and its fixture tests.
-- [ATS notes](docs/ats-feeds.md): integration details for the five original platforms.
-- [Scoring prompt](scoring_prompt.example.md): the earlier rubric with personal sections left for configuration.
+The code here is the first public version, from September 2026. The live one has moved on since, and [current status](docs/current-status.md) lists the differences.
 
-[MIT](LICENSE).
+- [Run the reference version](docs/reference-setup.md), with an offline test that needs no accounts.
+- [Notes on reading hiring systems](docs/ats-feeds.md), the part most useful to anyone building something similar.
+- [Scoring prompt template](scoring_prompt.example.md).
+
+[MIT](LICENSE)
