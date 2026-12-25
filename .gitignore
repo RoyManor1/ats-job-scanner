@@ -10,3 +10,6 @@ companies/
 .DS_Store
 __pycache__/
 node_modules/
+
+# written by src/test_harness.js
+docs/fixture-digest.html
