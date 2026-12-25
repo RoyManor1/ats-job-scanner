@@ -132,7 +132,7 @@ const CLAUDE_ERR = { error: { type: 'overloaded_error', message: 'Overloaded' } 
 
   const mail = await run('Build Email', parsed);
   console.log('Build Email →', mail[0].json.subject, '| html', mail[0].json.html.length, 'chars');
-  fs.writeFileSync(__dirname + '/../docs/sample-digest.html', mail[0].json.html);
+  fs.writeFileSync(__dirname + '/../docs/fixture-digest.html', mail[0].json.html);
   const mailNone = await run('Build Email', none);
   console.log('Build Email (none) →', mailNone[0].json.subject);
   if (!/Nothing new/.test(mailNone[0].json.subject)) throw new Error('none email wrong');
