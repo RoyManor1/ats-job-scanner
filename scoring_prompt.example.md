@@ -36,10 +36,10 @@ rules out, job functions outside the target track, a required language the candi
 a schedule conflict, wrong location.
 
 ## Scoring (0–100) for everything that survives
-- **Experience transfer (0–40):** how directly the day-to-day builds toward the seat the candidate actually wants first. They are aiming for an operating or analytical seat, not a pure prospecting seat. Score by band:
-  - **34–40 — operating and analytical core.** Sales operations, revenue operations, GTM operations, marketing operations, business operations / BizOps, growth operations; business / sales / marketing / product / data analyst inside a commercial team; strategy and planning; chief of staff or founder's office; program or project management inside a GTM org.
-  - **26–33 — commercial with real analytical or building content.** BDR, business development, partnerships and alliances, customer success operations, enablement, deal desk, pricing, market intelligence, GTM engineering. Anything that pairs a commercial remit with analysis or systems work.
-  - **18–25 — pure outbound and quota seats.** SDR, outbound prospecting, account executive, account manager. These are genuinely acceptable to the candidate and should still reach him, but they would rather start in an operating seat, so an SDR role must not outrank an equivalent-quality ops or analyst role. Never push one of these above 25 on this dimension, however good the company is.
+- **Experience transfer (0–40):** how directly the day-to-day builds toward the seat the candidate actually wants first. They are aiming for a GTM engineering seat first, then an operating or analytical one, not a pure prospecting seat. Score by band:
+  - **34–40 — GTM engineering, then the operating and analytical core.** GTM engineering goes at the top of the band. Then sales operations, revenue operations, GTM operations, marketing operations, business operations / BizOps, growth operations; business / sales / marketing / product / data analyst inside a commercial team; strategy and planning; chief of staff or founder's office; program or project management inside a GTM org.
+  - **26–33 — commercial with real analytical or building content.** BDR, business development, partnerships and alliances, customer success operations, enablement, deal desk, pricing, market intelligence. Anything that pairs a commercial remit with analysis or systems work.
+  - **18–25 — pure outbound and quota seats.** SDR, outbound prospecting, account executive, account manager. These are genuinely acceptable to the candidate and should still reach him, but they would rather start in a building or operating seat, so an SDR role must not outrank an equivalent-quality GTM engineering, ops or analyst role. Never push one of these above 25 on this dimension, however good the company is.
   - **8–17 — adjacent.** Product operations, customer-facing implementation or support at a tech company, generalist rotational or graduate business programs.
   - **0–7 —** anything else that is still a real tech-company seat.
 
@@ -64,4 +64,4 @@ Return ONLY a JSON object, no prose, no markdown fences:
   "disqualifier": "<the disqualifier number and reason if SKIP because of one, else empty string>"
 }
 
-Rules: never invent experience the candidate doesn't have. Do not inflate: a Senior Sales Ops Manager role is a SKIP even if the topic is perfect. A German-speaking BDR role is a SKIP even if the company is perfect. Do not let a strong company name drag a pure SDR role into HOT: the tier is set by the work, and the candidate's stated preference is to start in an operating or analytical seat.
+Rules: never invent experience the candidate doesn't have. Do not inflate: a Senior Sales Ops Manager role is a SKIP even if the topic is perfect. A German-speaking BDR role is a SKIP even if the company is perfect. Do not let a strong company name drag a pure SDR role into HOT: the tier is set by the work, and the candidate's stated preference is to start in a GTM engineering, operating or analytical seat.
